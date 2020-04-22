@@ -6,3 +6,5 @@ they can be set in constant mode. See description of methods.
 The strength of the class is that having the calibration parameters is able to align the values of the axes
 of the respective joysticks. It’s very useful when you want to manage something with a certain precision and
 when you have a joystick with misaligned axis values.
+
+work in progress...
