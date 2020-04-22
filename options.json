@@ -5,12 +5,9 @@
     "category-1": "{{{subitems}}}\n"
   },
   "rules": {
-    "exclude": [
-      "Basic-Usage.md",
-      "Wiring-joystick.md"
-    ],
+    "exclude": [],
     "order": [
-      "Home.md"
+      null
     ]
   },
   "separator": "_",
