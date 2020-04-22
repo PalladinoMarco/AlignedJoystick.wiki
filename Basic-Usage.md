@@ -3,12 +3,6 @@ The first lines of our . ino file to include the library:
 
 `#include <AlignedJoy.h>`
 
-
-
-We will replace to xpin and yPin the respective pin numbers to which we have connected our joystick. The pins chosen must be of analog type.
-
-`AlignedJoy joystick_1(0, 1);`
-
 This library works only with analog joysticks, the pins chosen will then have to be analog.
 We define the number of pins to which we have connected the signals of the two axes (x and y) of our joystick:
 
@@ -21,4 +15,6 @@ We define the number of pins to which we have connected the signals of the two a
 Now we install our joystick creating a new object of the class:
 
 `AlignedJoy joystick_1(PIN_X, PIN_Y);`
+
+joystick_1 is the name I gave as an example to the joystick. Write the name you prefer.
 
