@@ -6,7 +6,7 @@ This library only works with analog joysticks.
 # Setting up the joystick
 We throw the beginning lines of our file .ino:
 
-```
+```C++
 #include <AlignedJoy.h>
 #define PIN_X 0
 #define PIN_Y 1
@@ -14,14 +14,16 @@ We throw the beginning lines of our file .ino:
 
 So far, what has been written includes the library, set a definition of macros so that wherever PIN_X and PIN_Y is seen later in the code is replaced by the respective pin numbers where you connected the analog signals of the respective axes of the joystick. Now, let's actually setup our joystick:
 
-`AlignedJoy joystick_1(PIN_X, PIN_Y);`
+```C++
+AlignedJoy joystick_1(PIN_X, PIN_Y);
+```
 
 joystick_1 is the name I gave as an example to the joystick. Write the name you prefer.
 
 # Read the joystick
 To read the values of the respective axes of the joystick we use the read(axis_t axis) method in the loop function, passing as a parameter the axis we want to read using the flags (X and Y) defined by the library.
 
-```
+```C++
 void loop() {
 
 joystick_1.read(X);
@@ -33,7 +35,7 @@ joystick_1.read(Y);
 
 If you want to connect more than one joystick just add the other two pins used, install it creating a new object in the class and read the joysticks; you’ll get a sketch like this:
 
-```
+```C++
 #include <AlignedJoy.h>
 
 // PIN DEFINITION
