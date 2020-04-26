@@ -155,6 +155,19 @@ It is of void type and has as parameter `uint16_t timeOfCal` the time in millise
 ```C++
 bool axesCalibration(uint16_t timeOfCal);
 ```
+For the parameter `uint16_t timeOfCal` the above description applies. Time refers to the calibration of both axes because they are calibrated simultaneously and not individually. Always remember that time must be in milliseconds.
+This method is bolean, if the calibration procedure is successful it will be true otherwise it will be false. This allows us to give feedback to the user.
+The errors for which the calibration failed were not defined because the user side results in a single error; There was no deflection of the joystick or it was not enough. For completeness, calibration fails if:
+* The calibration of the central point was omitted (development error).
+* The excursion between the minimum and the maximum is less than the minimum travel.
+
+What is the minimum excursion?
+
+Excellent observation! The minimum stroke is defined within the file "Alignedjoy. h" in the constant `AXIS_TRAVEL`. By default its value is set to 550 and is intended as a total excursion between minimum and maximum. If you want to change this value it will be enough to redefine this constant in your sketch and the value will be overwritten.
+
+```C++
+#define AXIS_TRAVEL 300
+```
 
 
 
