@@ -113,7 +113,7 @@ Here a complete example with wizard through serial:
 [CalibrationAndReadAligned](https://github.com/PalladinoMarco/AlignedJoystick/blob/master/examples/02.Advanced/CalibrationAndReadAligned/CalibrationAndReadAligned.ino)
 
 # Get and Set (a great classic!)
-If you have looked at the example above you will surely have noticed the get method:
+If you have looked at the **complete example** above you will surely have noticed the get method:
 
 ```C++
 uint16_t getCalibratedPoint(axis_t axis, point_t point);
@@ -121,7 +121,7 @@ uint16_t getCalibratedPoint(axis_t axis, point_t point);
 Good! This function is unsigned int (16 bit) and if called we will return the calibrated point required through the parameters.
 We have two, `axis_t axis` and `point_t point` which are enumerator type defined in the class.
 
-For axis we can choose X or Y flags and for point we can choose the flags MIN, MID, MAX. For example, if we want to know the minimum of the X axis and the maximum of the Y axis we can write like this:
+For axis we can choose X or Y flags and for point we can choose the flags MIN, MID and MAX. For example, if we want to know the minimum of the X axis and the maximum of the Y axis we can write like this:
 
 ```C++
 objectname.getCalibratedPoint(X, MIN);
@@ -130,5 +130,23 @@ objectname.getCalibratedPoint(Y, MAX);
 
 It's so easy, isn't it?
 
+Now to the set method:
 
+```C++
+void setCalibratedPoint(axis_t axis, point_t point, uint16_t value);
+```
+
+It is of void type, so nothing will come back, simply set the desired value. The description of the parameters is equivalent to that of the get method excluding the last parameter "value" which must contain the value of the point we want to calibrate.
+
+```C++
+objectname.setCalibratedPoint(X, MIN, 121);
+objectname.setCalibratedPoint(X, MAX, 996);
+```
+
+This method in fact does nothing but write in the variables of the class the values of the calibrated points, which happens automatically when the calibration is performed. Let’s see some examples of how to use the get and set.
+
+### The joystick will be calibrated by the user:
+
+
+### The joystick will be calibrated only during development:
 
