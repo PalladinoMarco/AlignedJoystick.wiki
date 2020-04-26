@@ -153,6 +153,47 @@ If the calibration is left to the user they should be saved in eeprom or on an e
 
 The process could be done like this:
 
+* start the system;
+* read the values from the eprom;
+* set the values read (use `setCalibratedPoint`);
+* continue with the rest;
+* if the user wants to recalibrate the joystick;
+* start the calibration procedure of the joystick (use `middleCalibration` and `axesCalibration`);
+* recover the calibrated values (use `getCalibratedPoint`);
+* save the calibration in the eeprom;
+* continue with the rest;
 
 ### The joystick will be calibrated only during development:
+We’ll need a first sketch with the sole purpose of calibrating the joystick and visualizing the values (see [CalibrationAndReadAligned](https://github.com/PalladinoMarco/AlignedJoystick/blob/master/examples/02.Advanced/CalibrationAndReadAligned/CalibrationAndReadAligned.ino) example). In the final project sketch we will use only the setCalibratedPoint of all calibrated points.
+Imagine that we have executed the calibration sketch and made a copy of the values of the calibrated points, in the final project to define the calibrated points we can do as follows:
 
+```C++
+#include <AlignedJoy.h>
+
+#define PIN_JOY1_X   0
+#define PIN_JOY1_Y   1
+
+AlignedJoy joystick_1(PIN_JOY1_X, PIN_JOY1_Y);
+
+void setup() {
+
+  // I set the calibration points with the values obtained by executing the calibration sketch.
+  // It is no longer necessary to calibrate the joistick.
+
+  joystick_1.setCalibratedPoint(X, MIN, 121);
+  joystick_1.setCalibratedPoint(X, MAX, 886);
+
+  joystick_1.setCalibratedPoint(Y, MIN, 234);
+  joystick_1.setCalibratedPoint(Y, MAX, 998);
+}
+
+void loop() {
+
+ // I do something reading the joystick
+ joystick_1.read(X);
+ joystick_1.read(Y);
+ 
+}
+```
+
+The above can be done for all joysticks installed.
