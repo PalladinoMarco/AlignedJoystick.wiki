@@ -143,9 +143,15 @@ objectname.setCalibratedPoint(X, MIN, 121);
 objectname.setCalibratedPoint(X, MAX, 996);
 ```
 
-This method in fact does nothing but write in the variables of the class the values of the calibrated points, which happens automatically when the calibration is performed. Let’s see some examples of how to use the get and set.
+This method in fact does nothing but write in the variables of the class the values of the calibrated points, which happens automatically when the calibration is performed. 
+We will use this method to avoid calibrating the joystick whenever the microcontroller is reset or when it is switched off and on again. That would be very unpleasant, so we need to permanently save our calibration.
+
+Let’s see some examples of how to use the get and set.
 
 ### The joystick will be calibrated by the user:
+If the calibration is left to the user they should be saved in eeprom or on an external memory.
+
+The process could be done like this:
 
 
 ### The joystick will be calibrated only during development:
