@@ -28,6 +28,8 @@ Modality means the way the calibration procedure is handled. If your application
 The calibrated points can be saved in eeprom (re-calibration by user) or set by the developer (permanent calibration).
 
 ## In-depth analysis of calibration methods
+**A very important detail!** To speed up and simplify the calibration procedure it is not required to calibrate one point at a time of each axis but the values are read and updated to each cycle, the joystick must be calibrated by rotating at maximum deflection along its perimeter (circular type calibration).
+
 How to set pins, install the joystick and read the axis values we have already seen in the [Basic Usage](https://github.com/PalladinoMarco/AlignedJoystick/wiki/Basic-Usage). We now turn to the calibration procedure.
 
 ```C++
@@ -56,7 +58,7 @@ Excellent observation! The minimum travel is defined within the file "Alignedjoy
 ```
 Now the minimum excursion is worth 300.
 
-Uno schema del nostro programma di calibrazione potrebbe essere fatto così:
+A diagram of our calibration program could be made as follows:
 
 ```C++
 // INCLUDE LIBRARY
@@ -71,7 +73,7 @@ Uno schema del nostro programma di calibrazione potrebbe essere fatto così:
 #define PIN_JOY1_Y   1  //(left  right)
 
 // TIMERs DEFINITION
-// joystick calibration
+// Here we have defined the calibration times in ms. `TIME_CAL_1` for calibration of the central point, `TIME_CAL_2` for calibration of the extreme points.
 #define TIME_CAL_1 2000
 #define TIME_CAL_2 3000
 
@@ -80,11 +82,11 @@ Uno schema del nostro programma di calibrazione potrebbe essere fatto così:
 AlignedJoy joystick_1(PIN_JOY1_X, PIN_JOY1_Y);
 
 void setup() {
-// Here I enter the code that warns the user that he is about to start calibration.
+// Here we add the code that warns the user that he is about to start calibration.
 joystick_1.middleCalibration(TIME_CAL_1);
 
-// Here I alert the user that the central point calibration has been completed and the extreme points calibration is about to begin.
-// I apply a delay to allow you to read the message and make the call to the calibration function.
+// Here we add an alert the user that the central point calibration has been completed and the extreme points calibration is about to begin.
+// Apply a delay to allow the user to read the message and make the call to the calibration function.
 
 if(joystick_1.axesCalibration(TIME_CAL_2))
  {
@@ -100,11 +102,33 @@ if(joystick_1.axesCalibration(TIME_CAL_2))
 }
 
 void loop() {
-
+ // read calibrated joystick axes value
+ joystick_1.read(X);
+ joystick_1.read(Y);
 }
 ```
 
+Here a complete example with wizard through serial:
+
+[CalibrationAndReadAligned](https://github.com/PalladinoMarco/AlignedJoystick/blob/master/examples/02.Advanced/CalibrationAndReadAligned/CalibrationAndReadAligned.ino)
+
+# Get and Set (a great classic!)
+If you have looked at the example above you will surely have noticed the get method:
+
+```C++
+uint16_t getCalibratedPoint(axis_t axis, point_t point);
+```
+Good! This function is unsigned int (16 bit) and if called we will return the calibrated point required through the parameters.
+We have two, `axis_t axis` and `point_t point` which are enumerator type defined in the class.
+
+For axis we can choose X or Y flags and for point we can choose the flags MIN, MID, MAX. For example, if we want to know the minimum of the X axis and the maximum of the Y axis we can write like this:
+
+```C++
+objectname.getCalibratedPoint(X, MIN);
+objectname.getCalibratedPoint(Y, MAX);
+```
+
+It's so easy, isn't it?
 
 
 
-Here we have defined the calibration times in ms. `TIME_CAL_1` for calibration of the central point, `TIME_CAL_2` for calibration of the extreme points.
