@@ -142,3 +142,27 @@ void loop() {
 ```
 
 ## Code Analysis
+How to set pins, install the joystick and read the axis values we have already seen in the [Basic Usage](https://github.com/PalladinoMarco/AlignedJoystick/wiki/Basic-Usage). We now turn to the calibration procedure.
+
+The calibration times:
+
+```C++
+void middleCalibration(uint16_t timeOfCal);
+```
+
+It is of void type and has as parameter `uint16_t timeOfCal` the time in milliseconds of the duration of the calibration, that is how much time will have to pass from when the call to the procedure is carried out to when this will finish setting the value of the central point. During this period the joystick must remain at rest.
+
+```C++
+bool axesCalibration(uint16_t timeOfCal);
+```
+
+
+
+```C++
+// TIMERs DEFINITION
+// joystick calibration
+#define TIME_CAL_1 2000  // 2 sec.
+#define TIME_CAL_2 3000  // 3 sec.
+```
+
+Here we have defined the calibration times in ms. `TIME_CAL_1` for calibration of the central point, `TIME_CAL_2` for calibration of the extreme points.
