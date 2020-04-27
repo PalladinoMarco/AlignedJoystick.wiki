@@ -1,15 +1,3 @@
-Arduino offers a very simple way to read analog values (see [analogRead()](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/)).
-Interfacing a joystick with Arduino is a breeze, but then why use this library?
-
-Not all joysticks have similar values for their respective axes and there is no default offset, such as the PSP1000 joystick, the joystick of a remote control for dynamic modeling etc.
-What if for our application we need to move something on x and y with the same rate?
-
-It is not always enough to make a map and a constrain because when x and y will have the same angle we will not have the same values.
-
-Aligend Joystick, as the name suggests, offers a reading of the axis values (x/y) of each joystick installed in an aligned way. With the axes having the same angle we will get reading values very close to each other.
-To make this happen you must first calibrate the joystick.
-
-# Calibration procedure
 Calibration procedure involves the acquisition of the values of the axes at rest (joystick at the center) and the acquisition of the values of the axes at the extreme points (minimum and maximum). It can therefore be defined that calibration is divided into two phases; the methods are:
 
 ```C++
