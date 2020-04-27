@@ -1,4 +1,4 @@
-Arduino offers a very simple way to read analog values (see https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/).
+Arduino offers a very simple way to read analog values (see [analogRead()](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/)).
 Interfacing a joystick with Arduino is a breeze, but then why use this library?
 
 Not all joysticks have similar values for their respective axes and there is no default offset, such as the PSP1000 joystick, the joystick of a remote control for dynamic modeling etc.
