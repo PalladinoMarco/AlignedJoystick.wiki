@@ -1,6 +1,6 @@
-How to read the joystick was the first topic covered in the "Basic Usage" page and we saw several examples, but there’s still one thing you don’t know!
+In the [Basic Usage](https://github.com/PalladinoMarco/AlignedJoystick/wiki/Basic-Usage) page we have already seen how to read the values of the joystick, but there is still one thing you do not know!
 
-The `read()` method has an override that allows you to add two additional parameters: the minimum value and the maximum output value. This will allow us to achieve a new scale of the values of our joystick while keeping the axes aligned.
+The `read()` method has an override that allows you to add two additional parameters: the minimum and the maximum output value. This will allow us to achieve a new scale of the values of our joystick while keeping the axes aligned.
 
 ```C++
 uint16_t read(axis_t axis, int32_t out_min, int32_t out_max)
